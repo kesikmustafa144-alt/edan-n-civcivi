@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Civcivin Tatlı Koşusu</title>
   <style>
     * {
@@ -11,45 +11,47 @@
       padding: 0;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
+      -webkit-user-select: none;
     }
 
-    body {
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: linear-gradient(160deg, #1e3a8a 0%, #4c1d95 50%, #7e22ce 100%);
       color: #fff;
-      min-height: 100dvh;
-      width: 100vw;
       display: flex;
       justify-content: center;
       align-items: center;
-      overflow: hidden;
-      touch-action: none;
     }
 
     #game-container {
       position: relative;
       width: 100%;
       max-width: 420px;
-      height: 100dvh;
-      max-height: 820px;
+      height: 100%;
+      max-height: 860px;
       background: linear-gradient(180deg, #3b82f6 0%, #6366f1 45%, #8b5cf6 100%);
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
       overflow: hidden;
+      touch-action: none;
     }
 
     canvas {
       display: block;
       width: 100%;
       height: 100%;
+      touch-action: none;
+      will-change: transform;
     }
 
-    /* Ekran Kaplamaları (Şifre, Başlangıç, Oyun Sonu) */
     .overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(165deg, rgba(30, 58, 138, 0.94), rgba(88, 28, 135, 0.94));
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: linear-gradient(165deg, rgba(30, 58, 138, 0.96), rgba(88, 28, 135, 0.96));
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -70,7 +72,7 @@
       padding: 28px 22px;
       width: 100%;
       max-width: 340px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
     }
 
     h1 {
@@ -100,11 +102,11 @@
       text-align: center;
       outline: none;
       margin-bottom: 14px;
+      touch-action: manipulation;
     }
 
     input:focus {
       border-color: #fde047;
-      box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.35);
     }
 
     button {
@@ -118,7 +120,8 @@
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(249, 115, 22, 0.4);
-      transition: transform 0.12s ease;
+      transition: transform 0.1s ease;
+      touch-action: manipulation;
     }
 
     button:active {
@@ -133,7 +136,6 @@
       min-height: 20px;
     }
 
-    /* Üst Bilgi Barı */
     #hud {
       position: absolute;
       top: 14px;
@@ -147,21 +149,20 @@
     }
 
     .badge {
-      background: rgba(30, 27, 75, 0.65);
+      background: rgba(30, 27, 75, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 7px 13px;
       border-radius: 14px;
       font-size: 14px;
       font-weight: 700;
       color: #fff;
-      backdrop-filter: blur(4px);
     }
 
     #milestone-toast {
       position: absolute;
       top: 72px;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translateX(-50%) translateZ(0);
       background: linear-gradient(135deg, #f472b6, #a855f7);
       color: #fff;
       padding: 10px 20px;
@@ -171,14 +172,14 @@
       box-shadow: 0 8px 24px rgba(168, 85, 247, 0.55);
       white-space: nowrap;
       opacity: 0;
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      transition: opacity 0.25s ease, transform 0.25s ease;
       z-index: 6;
       pointer-events: none;
     }
 
     #milestone-toast.show {
       opacity: 1;
-      transform: translateX(-50%) scale(1.06);
+      transform: translateX(-50%) scale(1.06) translateZ(0);
     }
 
     .compliment-box {
@@ -206,13 +207,11 @@
   <div id="game-container">
     <canvas id="gameCanvas"></canvas>
 
-    <!-- Üst Bilgi Barı -->
     <div id="hud" class="hidden">
       <div class="badge" id="chick-name-display">🐥 Civciv</div>
       <div class="badge">⭐ <span id="score-display">0</span></div>
     </div>
 
-    <!-- Oyun İçi İltifat Balonu -->
     <div id="milestone-toast"></div>
 
     <!-- 1. ŞİFRE EKRANI -->
@@ -226,7 +225,7 @@
       </div>
     </div>
 
-    <!-- 2. BAŞLANGIÇ / İSİM VERME EKRANI -->
+    <!-- 2. BAŞLANGIÇ EKRANI -->
     <div id="start-screen" class="overlay hidden">
       <div class="card">
         <h1>🐥 Civcivin Koşusu</h1>
@@ -253,9 +252,6 @@
   </div>
 
   <script>
-    // ==========================================
-    // AYARLAR & İLTİFAT MESAJLARI
-    // ==========================================
     const SECRET_PASSWORD = "medam";
 
     const IN_GAME_MILESTONES = {
@@ -275,9 +271,6 @@
       return "hayatımın anlamıı seni çok seviyorum";
     }
 
-    // ==========================================
-    // ELEMENTLER
-    // ==========================================
     const passwordScreen = document.getElementById("password-screen");
     const passwordInput = document.getElementById("password-input");
     const passwordBtn = document.getElementById("password-btn");
@@ -298,9 +291,8 @@
     const milestoneToast = document.getElementById("milestone-toast");
 
     const canvas = document.getElementById("gameCanvas");
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: false });
 
-    // Ekran boyutlandırma
     let W = 0, H = 0;
     function resize() {
       const container = document.getElementById("game-container");
@@ -312,16 +304,13 @@
     window.addEventListener("resize", resize);
     resize();
 
-    // Şifre Kontrolü (büyük/küçük harf duyarsız)
     function checkPassword() {
       const val = passwordInput.value.trim().toLowerCase();
       if (val === SECRET_PASSWORD) {
         passwordScreen.classList.add("hidden");
         startScreen.classList.remove("hidden");
-        try {
-          const savedName = localStorage.getItem("civcivName");
-          if (savedName) chickNameInput.value = savedName;
-        } catch (e) {}
+        const savedName = localStorage.getItem("civcivName");
+        if (savedName) chickNameInput.value = savedName;
       } else {
         passwordError.textContent = "Yanlış şifre aşkım, tekrar dene 🥺";
       }
@@ -331,9 +320,6 @@
       if (e.key === "Enter") checkPassword();
     });
 
-    // ==========================================
-    // OYUN DEĞİŞKENLERİ
-    // ==========================================
     let gameRunning = false;
     let score = 0;
     let speed = 4.2;
@@ -341,20 +327,24 @@
     let triggeredMilestones = new Set();
     let toastTimer = null;
 
-    let currentLane = 1; // 0: Sol, 1: Orta, 2: Sağ
+    let currentLane = 1;
     let chickX = 0;
-    let frame = 0;
+    let animTime = 0;
+    let lastTime = 0;
+    let obstacleTimer = 0;
+    let itemTimer = 0;
+    let roadOffset = 0;
 
     let items = [];
     let obstacles = [];
     let stars = [];
 
-    for (let i = 0; i < 28; i++) {
+    for (let i = 0; i < 24; i++) {
       stars.push({
         x: Math.random() * 420,
         y: Math.random() * 820,
         r: Math.random() * 2 + 1,
-        s: Math.random() * 0.8 + 0.3
+        s: Math.random() * 0.7 + 0.3
       });
     }
 
@@ -375,9 +365,7 @@
     function startGame() {
       const nameVal = chickNameInput.value.trim();
       chickName = nameVal || "Civciv";
-      try {
-        localStorage.setItem("civcivName", chickName);
-      } catch (e) {}
+      localStorage.setItem("civcivName", chickName);
       chickNameDisplay.textContent = "🐥 " + chickName;
 
       score = 0;
@@ -388,24 +376,22 @@
       obstacles = [];
       triggeredMilestones.clear();
       scoreDisplay.textContent = "0";
-      frame = 0;
+      animTime = 0;
+      obstacleTimer = 0;
+      itemTimer = 0;
+      roadOffset = 0;
+      lastTime = performance.now();
 
       startScreen.classList.add("hidden");
       gameoverScreen.classList.add("hidden");
       hud.classList.remove("hidden");
       gameRunning = true;
-      loop();
+      requestAnimationFrame(loop);
     }
 
     startBtn.addEventListener("click", startGame);
     restartBtn.addEventListener("click", startGame);
-    chickNameInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") startGame();
-    });
 
-    // ==========================================
-    // KONTROLLER (Klavye + Dokunmatik Kaydırma/Dokunma)
-    // ==========================================
     function moveLeft() {
       if (gameRunning && currentLane > 0) currentLane--;
     }
@@ -418,49 +404,51 @@
       if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") moveRight();
     });
 
+    // Akıcı Mobil Kaydırma (Anında Tepki)
     let touchStartX = null;
-    canvas.addEventListener("touchstart", (e) => {
-      touchStartX = e.touches[0].clientX;
-    }, { passive: true });
+    let swipeHandled = false;
 
-    canvas.addEventListener("touchend", (e) => {
-      if (touchStartX === null) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(dx) > 25) {
+    canvas.addEventListener("touchstart", (e) => {
+      if (!gameRunning) return;
+      e.preventDefault();
+      touchStartX = e.touches[0].clientX;
+      swipeHandled = false;
+    }, { passive: false });
+
+    canvas.addEventListener("touchmove", (e) => {
+      if (!gameRunning || touchStartX === null || swipeHandled) return;
+      e.preventDefault();
+      const dx = e.touches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 22) {
         if (dx < 0) moveLeft();
         else moveRight();
-      } else {
+        swipeHandled = true;
+      }
+    }, { passive: false });
+
+    canvas.addEventListener("touchend", (e) => {
+      if (!gameRunning || touchStartX === null) return;
+      if (!swipeHandled) {
         const tapX = e.changedTouches[0].clientX - canvas.getBoundingClientRect().left;
         if (tapX < W / 2) moveLeft();
         else moveRight();
       }
       touchStartX = null;
-    });
+      swipeHandled = false;
+    }, { passive: false });
 
-    canvas.addEventListener("mousedown", (e) => {
-      if (!gameRunning) return;
-      const clickX = e.clientX - canvas.getBoundingClientRect().left;
-      if (clickX < W / 2) moveLeft();
-      else moveRight();
-    });
-
-    // ==========================================
-    // ÖZEL ÇİZİMLER (Sıfır İnternet - Canlı Vektör)
-    // ==========================================
     function drawChick(x, y) {
-      const bob = Math.sin(frame * 0.25) * 4;
-      const wingFlap = Math.sin(frame * 0.35) * 0.35;
+      const bob = Math.sin(animTime * 15) * 4;
+      const wingFlap = Math.sin(animTime * 21) * 0.35;
 
       ctx.save();
       ctx.translate(x, y + bob);
 
-      // Gölge
       ctx.fillStyle = "rgba(15, 23, 42, 0.32)";
       ctx.beginPath();
       ctx.ellipse(0, 28 - bob, 22, 8, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Ayaklar
       ctx.strokeStyle = "#f97316";
       ctx.lineWidth = 4;
       ctx.lineCap = "round";
@@ -469,7 +457,6 @@
       ctx.moveTo(8, 18); ctx.lineTo(10, 26);
       ctx.stroke();
 
-      // Kanatlar
       ctx.save();
       ctx.translate(-22, 2);
       ctx.rotate(-0.4 + wingFlap);
@@ -488,23 +475,22 @@
       ctx.fill();
       ctx.restore();
 
-      // Gövde (Tombul ve Parlak)
-      const grad = ctx.createRadialGradient(-6, -8, 4, 0, 0, 26);
-      grad.addColorStop(0, "#fef08a");
-      grad.addColorStop(1, "#facc15");
-      ctx.fillStyle = grad;
+      ctx.fillStyle = "#facc15";
       ctx.beginPath();
       ctx.ellipse(0, 0, 24, 22, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Baş üstü minik tüy
+      ctx.fillStyle = "#fef08a";
+      ctx.beginPath();
+      ctx.ellipse(-5, -5, 16, 13, 0, 0, Math.PI * 2);
+      ctx.fill();
+
       ctx.fillStyle = "#facc15";
       ctx.beginPath();
       ctx.ellipse(-4, -22, 4, 7, -0.3, 0, Math.PI * 2);
       ctx.ellipse(3, -23, 4, 8, 0.25, 0, Math.PI * 2);
       ctx.fill();
 
-      // Tatlı Pembe Fiyonk
       ctx.fillStyle = "#f472b6";
       ctx.beginPath();
       ctx.ellipse(11, -18, 6, 4, 0.4, 0, Math.PI * 2);
@@ -515,28 +501,24 @@
       ctx.arc(15, -16, 2.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // Yanaklar
       ctx.fillStyle = "rgba(244, 114, 182, 0.65)";
       ctx.beginPath();
       ctx.ellipse(-13, 3, 5, 3.2, 0, 0, Math.PI * 2);
       ctx.ellipse(13, 3, 5, 3.2, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Gözler
       ctx.fillStyle = "#1e1b4b";
       ctx.beginPath();
       ctx.arc(-8, -4, 4.5, 0, Math.PI * 2);
       ctx.arc(8, -4, 4.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // Göz parıltısı
       ctx.fillStyle = "#fff";
       ctx.beginPath();
       ctx.arc(-9.5, -5.5, 1.8, 0, Math.PI * 2);
       ctx.arc(6.5, -5.5, 1.8, 0, Math.PI * 2);
       ctx.fill();
 
-      // Gaga
       ctx.fillStyle = "#fb923c";
       ctx.beginPath();
       ctx.moveTo(-5, 1);
@@ -551,10 +533,9 @@
     function drawItem(item) {
       ctx.save();
       ctx.translate(item.x, item.y);
-      const pulse = 1 + Math.sin(frame * 0.15) * 0.08;
+      const pulse = 1 + Math.sin(animTime * 9) * 0.08;
       ctx.scale(pulse, pulse);
 
-      // Parlama halkası
       ctx.fillStyle =
         item.type === "choco" ? "rgba(251, 146, 60, 0.28)" :
         item.type === "mandarin" ? "rgba(253, 186, 116, 0.32)" :
@@ -564,7 +545,6 @@
       ctx.fill();
 
       if (item.type === "choco") {
-        // Canlı Çikolata Barı (3 Puan)
         ctx.fillStyle = "#5b2c1d";
         ctx.beginPath();
         ctx.roundRect(-16, -20, 32, 40, 6);
@@ -578,20 +558,18 @@
         ctx.fillStyle = "#f472b6";
         ctx.fillRect(-17, 2, 34, 18);
         ctx.fillStyle = "#fff";
-        ctx.font = "bold 7.5px sans-serif";
+        ctx.font = "bold 9px sans-serif";
         ctx.textAlign = "center";
         ctx.fillText("ÇİKOLATA", 0, 14);
       } else if (item.type === "mandarin") {
-        // Canlı Mandalina (2 Puan)
-        const mg = ctx.createRadialGradient(-5, -5, 3, 0, 2, 18);
-        mg.addColorStop(0, "#fed7aa");
-        mg.addColorStop(0.5, "#fb923c");
-        mg.addColorStop(1, "#ea580c");
-        ctx.fillStyle = mg;
+        ctx.fillStyle = "#fb923c";
         ctx.beginPath();
         ctx.ellipse(0, 2, 18, 16, 0, 0, Math.PI * 2);
         ctx.fill();
-        // Yaprak
+        ctx.fillStyle = "#fed7aa";
+        ctx.beginPath();
+        ctx.ellipse(-6, -4, 6, 4, -0.5, 0, Math.PI * 2);
+        ctx.fill();
         ctx.fillStyle = "#22c55e";
         ctx.beginPath();
         ctx.ellipse(6, -15, 8, 4, -0.5, 0, Math.PI * 2);
@@ -603,7 +581,6 @@
         ctx.lineTo(0, -19);
         ctx.stroke();
       } else {
-        // Canlı Meyve Suyu Kutusu (1 Puan)
         ctx.strokeStyle = "#fff";
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -633,7 +610,6 @@
       const width = laneW - 16;
 
       ctx.save();
-      // Çimen duvar tabanı
       ctx.fillStyle = "#166534";
       ctx.beginPath();
       ctx.roundRect(xStart, obs.y - 18, width, 36, 12);
@@ -644,7 +620,6 @@
       ctx.roundRect(xStart + 3, obs.y - 15, width - 6, 30, 10);
       ctx.fill();
 
-      // Üstündeki canlı çiçekler
       const flowers = ["🌸", "🌺", "🌼", "🌷"];
       ctx.font = "22px sans-serif";
       ctx.textAlign = "center";
@@ -657,12 +632,13 @@
       ctx.restore();
     }
 
-    // ==========================================
-    // ÜRETİM & OYUN DÖNGÜSÜ
-    // ==========================================
-    function spawnObjects() {
-      // Çiçek Duvarları (2 şeridi kapatıp 1 şeridi açık bırakır)
-      if (frame % Math.max(58, Math.floor(95 - speed * 4)) === 0) {
+    function spawnObjects(dt) {
+      obstacleTimer += dt;
+      itemTimer += dt;
+
+      const obsInterval = Math.max(0.95, (95 - speed * 4) / 60);
+      if (obstacleTimer >= obsInterval) {
+        obstacleTimer = 0;
         const openLane = Math.floor(Math.random() * 3);
         const seed = Math.floor(Math.random() * 4);
         for (let l = 0; l < 3; l++) {
@@ -670,15 +646,14 @@
             obstacles.push({ lane: l, y: -40, seed: seed + l });
           }
         }
-        // Açık şeride ödül koy
         const r = Math.random();
         const type = r < 0.34 ? "choco" : r < 0.67 ? "mandarin" : "juice";
         const pts = type === "choco" ? 3 : type === "mandarin" ? 2 : 1;
         items.push({ lane: openLane, x: getLaneX(openLane), y: -40, type, pts });
       }
 
-      // Ekstra ödüller
-      if (frame % 42 === 0) {
+      if (itemTimer >= 0.7) {
+        itemTimer = 0;
         const lane = Math.floor(Math.random() * 3);
         const r = Math.random();
         const type = r < 0.33 ? "choco" : r < 0.66 ? "mandarin" : "juice";
@@ -687,31 +662,31 @@
       }
     }
 
-    function update() {
-      frame++;
+    function update(dt) {
+      const step = dt * 60;
+      animTime += dt;
       speed = 4.2 + Math.min(4.8, score * 0.018);
+      roadOffset = (roadOffset + speed * step) % 36;
 
-      // Yumuşak şerit geçişi
+      // Şerit geçişi (kare hızından bağımsız, yağ gibi akıcı)
       const targetX = getLaneX(currentLane);
-      chickX += (targetX - chickX) * 0.25;
+      chickX += (targetX - chickX) * Math.min(1, 0.28 * step);
 
-      // Arka plan yıldızları
       for (const s of stars) {
-        s.y += s.s * (speed * 0.35);
+        s.y += s.s * speed * 0.35 * step;
         if (s.y > H) {
           s.y = -5;
           s.x = Math.random() * W;
         }
       }
 
-      spawnObjects();
+      spawnObjects(dt);
 
       const chickY = H - 120;
 
-      // Ödülleri güncelle & topla
       for (let i = items.length - 1; i >= 0; i--) {
         const it = items[i];
-        it.y += speed;
+        it.y += speed * step;
         it.x = getLaneX(it.lane);
 
         if (Math.abs(it.x - chickX) < 38 && Math.abs(it.y - chickY) < 42) {
@@ -719,7 +694,6 @@
           scoreDisplay.textContent = score;
           items.splice(i, 1);
 
-          // Oyun içi eşik kontrolü
           for (const [milestone, msg] of Object.entries(IN_GAME_MILESTONES)) {
             const m = Number(milestone);
             if (score >= m && !triggeredMilestones.has(m)) {
@@ -733,10 +707,9 @@
         if (it.y > H + 50) items.splice(i, 1);
       }
 
-      // Engelleri güncelle & çarpışma kontrolü
       for (let i = obstacles.length - 1; i >= 0; i--) {
         const obs = obstacles[i];
-        obs.y += speed;
+        obs.y += speed * step;
 
         if (obs.lane === currentLane && Math.abs(obs.y - chickY) < 34) {
           gameOver();
@@ -748,7 +721,6 @@
     }
 
     function draw() {
-      // Mavi-Mor Gökyüzü / Yol Arka Planı
       const bg = ctx.createLinearGradient(0, 0, 0, H);
       bg.addColorStop(0, "#1d4ed8");
       bg.addColorStop(0.5, "#6d28d9");
@@ -756,7 +728,6 @@
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
-      // Parıltılı Yıldızlar
       ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
       for (const s of stars) {
         ctx.beginPath();
@@ -764,11 +735,10 @@
         ctx.fill();
       }
 
-      // Şerit Çizgileri
       ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
       ctx.lineWidth = 3;
       ctx.setLineDash([18, 18]);
-      ctx.lineDashOffset = -frame * speed;
+      ctx.lineDashOffset = -roadOffset;
       for (let l = 1; l < 3; l++) {
         const x = (W / 3) * l;
         ctx.beginPath();
@@ -778,7 +748,6 @@
       }
       ctx.setLineDash([]);
 
-      // Engeller, Ödüller ve Civciv
       for (const obs of obstacles) drawFlowerWall(obs);
       for (const it of items) drawItem(it);
       drawChick(chickX, H - 120);
@@ -792,18 +761,14 @@
       finalCompliment.textContent = getGameOverCompliment(score);
     }
 
-    function loop() {
+    function loop(now) {
       if (!gameRunning) return;
-      update();
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      update(dt);
       draw();
       requestAnimationFrame(loop);
     }
-
-    window.onload = function () {
-      resize();
-      chickX = getLaneX(currentLane);
-      draw();
-    };
   </script>
 </body>
 </html>

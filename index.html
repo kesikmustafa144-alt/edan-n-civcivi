@@ -69,24 +69,24 @@
       background: rgba(255, 255, 255, 0.14);
       border: 1.5px solid rgba(255, 255, 255, 0.28);
       border-radius: 26px;
-      padding: 28px 22px;
+      padding: 24px 20px;
       width: 100%;
-      max-width: 340px;
+      max-width: 345px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
     }
 
     h1 {
-      font-size: 26px;
+      font-size: 24px;
       margin-bottom: 10px;
       color: #fde047;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
     }
 
     p {
-      font-size: 15px;
+      font-size: 14.5px;
       line-height: 1.5;
       color: #e0e7ff;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     input[type="text"],
@@ -138,66 +138,214 @@
 
     #hud {
       position: absolute;
-      top: 14px;
-      left: 14px;
-      right: 14px;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .hud-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      z-index: 5;
-      pointer-events: none;
+      gap: 6px;
     }
 
     .badge {
       background: rgba(30, 27, 75, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 7px 13px;
-      border-radius: 14px;
-      font-size: 14px;
+      padding: 6px 11px;
+      border-radius: 13px;
+      font-size: 13px;
       font-weight: 700;
       color: #fff;
+      white-space: nowrap;
     }
 
-    #milestone-toast {
+    .badge.hearts {
+      letter-spacing: 2px;
+      font-size: 14px;
+    }
+
+    .badge.shield-active {
+      border-color: #38bdf8;
+      background: rgba(14, 116, 144, 0.85);
+      color: #e0f2fe;
+    }
+
+    /* MUSTAFA KÖŞE KARAKTERİ */
+    #mustafa-buddy {
       position: absolute;
-      top: 72px;
-      left: 50%;
-      transform: translateX(-50%) translateZ(0);
-      background: linear-gradient(135deg, #f472b6, #a855f7);
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 20px;
-      font-size: 17px;
-      font-weight: 800;
-      box-shadow: 0 8px 24px rgba(168, 85, 247, 0.55);
-      white-space: nowrap;
-      opacity: 0;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 6;
+      right: 12px;
+      bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      z-index: 7;
       pointer-events: none;
     }
 
-    #milestone-toast.show {
+    #mustafa-bubble {
+      background: #fff;
+      color: #4c1d95;
+      padding: 7px 12px;
+      border-radius: 16px 16px 4px 16px;
+      font-size: 12.5px;
+      font-weight: 800;
+      max-width: 170px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      margin-bottom: 6px;
+      opacity: 0;
+      transform: translateY(8px) scale(0.9);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    #mustafa-bubble.show {
       opacity: 1;
-      transform: translateX(-50%) scale(1.06) translateZ(0);
+      transform: translateY(0) scale(1);
+    }
+
+    #mustafa-avatar {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border: 2.5px solid #fde047;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    #mustafa-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    #mustafa-mood {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      font-size: 19px;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+    }
+
+    #mustafa-avatar.bounce {
+      transform: scale(1.18);
+    }
+
+    #mustafa-name {
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(30, 27, 75, 0.85);
+      padding: 1px 8px;
+      border-radius: 8px;
+      color: #fde047;
+    }
+
+    .float-emoji {
+      position: absolute;
+      font-size: 18px;
+      pointer-events: none;
+      animation: floatUp 1.3s ease-out forwards;
+      z-index: 8;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-60px) scale(1.3); }
+    }
+
+    /* OYUN SONU TESELLİ */
+    .console-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .console-avatar {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border: 2.5px solid #fde047;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .console-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .console-avatar span {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      font-size: 18px;
     }
 
     .compliment-box {
+      flex: 1;
       background: rgba(253, 224, 71, 0.16);
       border: 1.5px solid #fde047;
-      border-radius: 18px;
-      padding: 14px;
-      margin: 14px 0 18px;
-      font-size: 18px;
+      border-radius: 16px 16px 16px 4px;
+      padding: 10px 12px;
+      font-size: 15.5px;
       font-weight: 800;
       color: #fef08a;
+      text-align: left;
+    }
+
+    .score-board {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .score-pill {
+      flex: 1;
+      background: rgba(30, 27, 75, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
+      padding: 8px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #e0e7ff;
+    }
+
+    .score-pill strong {
+      display: block;
+      font-size: 16px;
+      color: #fde047;
+      margin-top: 2px;
     }
 
     .legend {
       display: flex;
-      justify-content: space-around;
-      margin-top: 14px;
-      font-size: 13px;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 12px;
+      margin-top: 12px;
+      font-size: 12.5px;
       color: #e0e7ff;
       font-weight: 600;
     }
@@ -208,11 +356,27 @@
     <canvas id="gameCanvas"></canvas>
 
     <div id="hud" class="hidden">
-      <div class="badge" id="chick-name-display">🐥 Civciv</div>
-      <div class="badge">⭐ <span id="score-display">0</span></div>
+      <div class="hud-row">
+        <div class="badge" id="chick-name-display">🐥 Civciv</div>
+        <div class="badge hearts" id="hearts-display">❤️❤️</div>
+        <div class="badge">⭐ <span id="score-display">0</span></div>
+      </div>
+      <div class="hud-row">
+        <div class="badge">🏆 Rekor: <span id="hud-best">0</span></div>
+        <div class="badge hidden" id="shield-badge">🛡️ <span id="shield-time">2.0</span>s</div>
+        <div class="badge">💙 Mustafa: <span id="hud-mustafa">120</span></div>
+      </div>
     </div>
 
-    <div id="milestone-toast"></div>
+    <!-- KÖŞEDEKİ MUSTAFA KARAKTERİ -->
+    <div id="mustafa-buddy" class="hidden">
+      <div id="mustafa-bubble">Başarılar aşkım!</div>
+      <div id="mustafa-avatar">
+        <img src="mustafa.jpg" alt="Mustafa" onerror="this.style.display='none';" />
+        <span id="mustafa-mood">😊</span>
+      </div>
+      <div id="mustafa-name">Mustafa</div>
+    </div>
 
     <!-- 1. ŞİFRE EKRANI -->
     <div id="password-screen" class="overlay">
@@ -229,13 +393,19 @@
     <div id="start-screen" class="overlay hidden">
       <div class="card">
         <h1>🐥 Civcivin Koşusu</h1>
-        <p>Civcivine bir isim ver ve yoldaki çikolata, mandalina ve meyve sularını topla!</p>
+        <p>2 canın var! Kalp toplayıp canını yenile, kalkan alıp çiçek duvarlarından korun!</p>
+        <div class="score-board">
+          <div class="score-pill">🏆 Senin Rekorun<strong id="start-best">0</strong></div>
+          <div class="score-pill">💙 Mustafa'nın Skoru<strong id="start-mustafa">120</strong></div>
+        </div>
         <input type="text" id="chick-name-input" placeholder="Civcivin adı..." maxlength="15" />
         <button id="start-btn">Oyunu Başlat</button>
         <div class="legend">
           <span>🍫 3 Puan</span>
           <span>🍊 2 Puan</span>
           <span>🧃 1 Puan</span>
+          <span>💖 +1 Can</span>
+          <span>🛡️ 2sn Kalkan</span>
         </div>
       </div>
     </div>
@@ -245,7 +415,17 @@
       <div class="card">
         <h1>💐 Çiçeklere Takıldık!</h1>
         <p id="final-score-text">Toplam Puan: 0</p>
-        <div class="compliment-box" id="final-compliment"></div>
+        <div class="score-board">
+          <div class="score-pill">🏆 Senin Rekorun<strong id="final-best">0</strong></div>
+          <div class="score-pill">💙 Mustafa'nın Skoru<strong id="final-mustafa">120</strong></div>
+        </div>
+        <div class="console-row">
+          <div class="console-avatar">
+            <img src="mustafa.jpg" alt="Mustafa" onerror="this.style.display='none';" />
+            <span>🤗</span>
+          </div>
+          <div class="compliment-box" id="final-compliment"></div>
+        </div>
         <button id="restart-btn">Tekrar Oyna</button>
       </div>
     </div>
@@ -254,21 +434,24 @@
   <script>
     const SECRET_PASSWORD = "medam";
 
+    // Kendi yaptığın skoru buraya yazabilirsin:
+    const MUSTAFA_SCORE = 120;
+
     const IN_GAME_MILESTONES = {
-      50: "aferimm",
-      75: "öpücükklerr",
-      100: "hayatımmm",
-      125: "biricik yarimmm",
-      150: "canımm karımmm",
-      175: "kalbiminn şairi",
-      200: "hayatımın kendisi"
+      50: { text: "aferimm", emoji: "😍", fx: ["💖", "✨"] },
+      75: { text: "öpücükklerr", emoji: "😘", fx: ["💋", "💕"] },
+      100: { text: "hayatımmm", emoji: "🥰", fx: ["❤️", "💖"] },
+      125: { text: "biricik yarimmm", emoji: "😍", fx: ["💘", "💋"] },
+      150: { text: "canımm karımmm", emoji: "😘", fx: ["💖", "💍"] },
+      175: { text: "kalbiminn şairi", emoji: "🥰", fx: ["✨", "❤️"] },
+      200: { text: "hayatımın kendisi", emoji: "😍", fx: ["💋", "💖", "👑"] }
     };
 
     function getGameOverCompliment(score) {
-      if (score <= 10) return "aşkım üzülme harikaydın";
-      if (score <= 50) return "canımm karımm harikasınn";
-      if (score <= 100) return "benim çikolatammmmmmmm";
-      return "hayatımın anlamıı seni çok seviyorum";
+      if (score <= 10) return "aşkım üzülme harikaydın 🥺";
+      if (score <= 50) return "canımm karımm harikasınn 🥰";
+      if (score <= 100) return "benim çikolatammmmmmmm 😍";
+      return "hayatımın anlamıı seni çok seviyorum 💖";
     }
 
     const passwordScreen = document.getElementById("password-screen");
@@ -287,11 +470,37 @@
 
     const hud = document.getElementById("hud");
     const chickNameDisplay = document.getElementById("chick-name-display");
+    const heartsDisplay = document.getElementById("hearts-display");
     const scoreDisplay = document.getElementById("score-display");
-    const milestoneToast = document.getElementById("milestone-toast");
+    const hudBest = document.getElementById("hud-best");
+    const hudMustafa = document.getElementById("hud-mustafa");
+    const shieldBadge = document.getElementById("shield-badge");
+    const shieldTimeEl = document.getElementById("shield-time");
+
+    const mustafaBuddy = document.getElementById("mustafa-buddy");
+    const mustafaBubble = document.getElementById("mustafa-bubble");
+    const mustafaAvatar = document.getElementById("mustafa-avatar");
+    const mustafaMood = document.getElementById("mustafa-mood");
+
+    const startBest = document.getElementById("start-best");
+    const startMustafa = document.getElementById("start-mustafa");
+    const finalBest = document.getElementById("final-best");
+    const finalMustafa = document.getElementById("final-mustafa");
 
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d", { alpha: false });
+
+    let bestScore = Number(localStorage.getItem("civcivBestScore") || 0);
+
+    function syncScoreBoards() {
+      hudBest.textContent = bestScore;
+      startBest.textContent = bestScore;
+      finalBest.textContent = bestScore;
+      hudMustafa.textContent = MUSTAFA_SCORE;
+      startMustafa.textContent = MUSTAFA_SCORE;
+      finalMustafa.textContent = MUSTAFA_SCORE;
+    }
+    syncScoreBoards();
 
     let W = 0, H = 0;
     function resize() {
@@ -311,6 +520,7 @@
         startScreen.classList.remove("hidden");
         const savedName = localStorage.getItem("civcivName");
         if (savedName) chickNameInput.value = savedName;
+        syncScoreBoards();
       } else {
         passwordError.textContent = "Yanlış şifre aşkım, tekrar dene 🥺";
       }
@@ -322,10 +532,13 @@
 
     let gameRunning = false;
     let score = 0;
-    let speed = 4.2;
+    let lives = 2;
+    let shieldTimer = 0;
+    let invulnTimer = 0;
+    let speed = 4.6;
     let chickName = "Civciv";
     let triggeredMilestones = new Set();
-    let toastTimer = null;
+    let bubbleTimer = null;
 
     let currentLane = 1;
     let chickX = 0;
@@ -333,6 +546,7 @@
     let lastTime = 0;
     let obstacleTimer = 0;
     let itemTimer = 0;
+    let powerupTimer = 0;
     let roadOffset = 0;
 
     let items = [];
@@ -353,13 +567,36 @@
       return laneW * lane + laneW / 2;
     }
 
-    function showToast(text) {
-      milestoneToast.textContent = text + " 💖";
-      milestoneToast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        milestoneToast.classList.remove("show");
-      }, 2200);
+    function updateHeartsUI() {
+      heartsDisplay.textContent = lives > 0 ? "❤️".repeat(lives) + "🖤".repeat(Math.max(0, 2 - lives)) : "🖤🖤";
+    }
+
+    function spawnFloatingEmojis(list) {
+      const container = document.getElementById("game-container");
+      for (let i = 0; i < 3; i++) {
+        const el = document.createElement("div");
+        el.className = "float-emoji";
+        el.textContent = list[i % list.length];
+        el.style.right = (22 + Math.random() * 34) + "px";
+        el.style.bottom = (68 + Math.random() * 14) + "px";
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 1300);
+      }
+    }
+
+    function mustafaReact(text, emoji = "😍", fx = []) {
+      mustafaBubble.textContent = text;
+      mustafaBubble.classList.add("show");
+      mustafaMood.textContent = emoji;
+      mustafaAvatar.classList.add("bounce");
+      if (fx.length) spawnFloatingEmojis(fx);
+
+      clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(() => {
+        mustafaBubble.classList.remove("show");
+        mustafaAvatar.classList.remove("bounce");
+        mustafaMood.textContent = "😊";
+      }, 2400);
     }
 
     function startGame() {
@@ -369,22 +606,33 @@
       chickNameDisplay.textContent = "🐥 " + chickName;
 
       score = 0;
-      speed = 4.2;
+      lives = 2;
+      shieldTimer = 0;
+      invulnTimer = 0;
+      speed = 4.6;
       currentLane = 1;
       chickX = getLaneX(currentLane);
       items = [];
       obstacles = [];
       triggeredMilestones.clear();
       scoreDisplay.textContent = "0";
+      updateHeartsUI();
+      shieldBadge.classList.add("hidden");
+      syncScoreBoards();
+
       animTime = 0;
       obstacleTimer = 0;
       itemTimer = 0;
+      powerupTimer = 0;
       roadOffset = 0;
       lastTime = performance.now();
 
       startScreen.classList.add("hidden");
       gameoverScreen.classList.add("hidden");
       hud.classList.remove("hidden");
+      mustafaBuddy.classList.remove("hidden");
+      mustafaReact("Başarılar aşkım!", "😊", ["💙"]);
+
       gameRunning = true;
       requestAnimationFrame(loop);
     }
@@ -404,7 +652,6 @@
       if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") moveRight();
     });
 
-    // Akıcı Mobil Kaydırma (Anında Tepki)
     let touchStartX = null;
     let swipeHandled = false;
 
@@ -441,8 +688,22 @@
       const bob = Math.sin(animTime * 15) * 4;
       const wingFlap = Math.sin(animTime * 21) * 0.35;
 
+      if (invulnTimer > 0 && Math.floor(animTime * 14) % 2 === 0) return;
+
       ctx.save();
       ctx.translate(x, y + bob);
+
+      if (shieldTimer > 0) {
+        ctx.save();
+        ctx.strokeStyle = "#38bdf8";
+        ctx.fillStyle = "rgba(56, 189, 248, 0.22)";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(0, 0, 36 + Math.sin(animTime * 16) * 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
 
       ctx.fillStyle = "rgba(15, 23, 42, 0.32)";
       ctx.beginPath();
@@ -537,6 +798,8 @@
       ctx.scale(pulse, pulse);
 
       ctx.fillStyle =
+        item.type === "heart" ? "rgba(244, 63, 94, 0.36)" :
+        item.type === "shield" ? "rgba(56, 189, 248, 0.38)" :
         item.type === "choco" ? "rgba(251, 146, 60, 0.28)" :
         item.type === "mandarin" ? "rgba(253, 186, 116, 0.32)" :
         "rgba(96, 165, 250, 0.32)";
@@ -544,7 +807,17 @@
       ctx.arc(0, 0, 26, 0, Math.PI * 2);
       ctx.fill();
 
-      if (item.type === "choco") {
+      if (item.type === "heart") {
+        ctx.font = "30px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("💖", 0, 2);
+      } else if (item.type === "shield") {
+        ctx.font = "30px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("🛡️", 0, 2);
+      } else if (item.type === "choco") {
         ctx.fillStyle = "#5b2c1d";
         ctx.beginPath();
         ctx.roundRect(-16, -20, 32, 40, 6);
@@ -635,8 +908,9 @@
     function spawnObjects(dt) {
       obstacleTimer += dt;
       itemTimer += dt;
+      powerupTimer += dt;
 
-      const obsInterval = Math.max(0.95, (95 - speed * 4) / 60);
+      const obsInterval = Math.max(0.8, (84 - speed * 4) / 60);
       if (obstacleTimer >= obsInterval) {
         obstacleTimer = 0;
         const openLane = Math.floor(Math.random() * 3);
@@ -646,29 +920,50 @@
             obstacles.push({ lane: l, y: -40, seed: seed + l });
           }
         }
-        const r = Math.random();
-        const type = r < 0.34 ? "choco" : r < 0.67 ? "mandarin" : "juice";
-        const pts = type === "choco" ? 3 : type === "mandarin" ? 2 : 1;
-        items.push({ lane: openLane, x: getLaneX(openLane), y: -40, type, pts });
+        if (Math.random() < 0.55) {
+          const r = Math.random();
+          const type = r < 0.30 ? "choco" : r < 0.62 ? "mandarin" : "juice";
+          const pts = type === "choco" ? 3 : type === "mandarin" ? 2 : 1;
+          items.push({ lane: openLane, x: getLaneX(openLane), y: -40, type, pts });
+        }
       }
 
-      if (itemTimer >= 0.7) {
+      if (itemTimer >= 1.15) {
         itemTimer = 0;
         const lane = Math.floor(Math.random() * 3);
         const r = Math.random();
-        const type = r < 0.33 ? "choco" : r < 0.66 ? "mandarin" : "juice";
+        const type = r < 0.28 ? "choco" : r < 0.60 ? "mandarin" : "juice";
         const pts = type === "choco" ? 3 : type === "mandarin" ? 2 : 1;
         items.push({ lane, x: getLaneX(lane), y: -120, type, pts });
+      }
+
+      if (powerupTimer >= 9.5) {
+        powerupTimer = 0;
+        const lane = Math.floor(Math.random() * 3);
+        const type = (lives < 2 && Math.random() < 0.6) ? "heart" : "shield";
+        items.push({ lane, x: getLaneX(lane), y: -90, type, pts: 0 });
       }
     }
 
     function update(dt) {
       const step = dt * 60;
       animTime += dt;
-      speed = 4.2 + Math.min(4.8, score * 0.018);
+      speed = 4.6 + Math.min(5.2, score * 0.022);
       roadOffset = (roadOffset + speed * step) % 36;
 
-      // Şerit geçişi (kare hızından bağımsız, yağ gibi akıcı)
+      if (shieldTimer > 0) {
+        shieldTimer = Math.max(0, shieldTimer - dt);
+        shieldBadge.classList.remove("hidden");
+        shieldBadge.classList.add("shield-active");
+        shieldTimeEl.textContent = shieldTimer.toFixed(1);
+      } else {
+        shieldBadge.classList.add("hidden");
+      }
+
+      if (invulnTimer > 0) {
+        invulnTimer = Math.max(0, invulnTimer - dt);
+      }
+
       const targetX = getLaneX(currentLane);
       chickX += (targetX - chickX) * Math.min(1, 0.28 * step);
 
@@ -690,17 +985,36 @@
         it.x = getLaneX(it.lane);
 
         if (Math.abs(it.x - chickX) < 38 && Math.abs(it.y - chickY) < 42) {
-          score += it.pts;
-          scoreDisplay.textContent = score;
-          items.splice(i, 1);
-
-          for (const [milestone, msg] of Object.entries(IN_GAME_MILESTONES)) {
-            const m = Number(milestone);
-            if (score >= m && !triggeredMilestones.has(m)) {
-              triggeredMilestones.add(m);
-              showToast(msg);
+          if (it.type === "heart") {
+            if (lives < 2) {
+              lives++;
+              updateHeartsUI();
+              mustafaReact("Canın yenilendi! ❤️", "🥰", ["💖", "❤️"]);
+            } else {
+              score += 5;
+              scoreDisplay.textContent = score;
+              mustafaReact("Canın full! +5 Puan!", "😍", ["✨", "💖"]);
+            }
+          } else if (it.type === "shield") {
+            shieldTimer = 2.0;
+            mustafaReact("Kalkanı kaptın! 🛡️", "😎", ["🛡️", "✨"]);
+          } else {
+            score += it.pts;
+            scoreDisplay.textContent = score;
+            if (score > bestScore) {
+              bestScore = score;
+              localStorage.setItem("civcivBestScore", bestScore);
+              hudBest.textContent = bestScore;
+            }
+            for (const [milestone, info] of Object.entries(IN_GAME_MILESTONES)) {
+              const m = Number(milestone);
+              if (score >= m && !triggeredMilestones.has(m)) {
+                triggeredMilestones.add(m);
+                mustafaReact(info.text, info.emoji, info.fx);
+              }
             }
           }
+          items.splice(i, 1);
           continue;
         }
 
@@ -712,8 +1026,21 @@
         obs.y += speed * step;
 
         if (obs.lane === currentLane && Math.abs(obs.y - chickY) < 34) {
-          gameOver();
-          return;
+          obstacles.splice(i, 1);
+          if (shieldTimer > 0) {
+            mustafaReact("Kalkan korudu! 🛡️", "😎", ["🛡️"]);
+          } else if (invulnTimer <= 0) {
+            lives--;
+            updateHeartsUI();
+            if (lives <= 0) {
+              gameOver();
+              return;
+            } else {
+              invulnTimer = 1.5;
+              mustafaReact("1 can gitti, dikkat aşkım!", "🥺", ["💔"]);
+            }
+          }
+          continue;
         }
 
         if (obs.y > H + 50) obstacles.splice(i, 1);
@@ -755,7 +1082,13 @@
 
     function gameOver() {
       gameRunning = false;
+      if (score > bestScore) {
+        bestScore = score;
+        localStorage.setItem("civcivBestScore", bestScore);
+      }
+      syncScoreBoards();
       hud.classList.add("hidden");
+      mustafaBuddy.classList.add("hidden");
       gameoverScreen.classList.remove("hidden");
       finalScoreText.textContent = `${chickName} ile Toplam Puan: ${score}`;
       finalCompliment.textContent = getGameOverCompliment(score);
